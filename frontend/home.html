@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Center - Vinyl records</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#B8860B',
+                        secondary: '#2C2C2C'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '2px',
+                        DEFAULT: '4px',
+                        'md': '8px',
+                        'lg': '12px',
+                        'xl': '16px',
+                        '2xl': '20px',
+                        '3xl': '24px',
+                        'full': '9999px',
+                        'button': '4px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            min-height: 1024px;
+        }
+
+        .nav-item:hover {
+            border-color: #B8860B;
+            transition: all 0.3s;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .input-focus:focus {
+            box-shadow: 0 0 0 2px rgba(184, 134, 11, 0.2);
+        }
+
+        .vinyl-bg {
+            background-image: url('https://ai-public.mastergo.com/ai/img_res/986bfe21dba45c51ff0b22e20f300b37.jpg');
+            background-repeat: repeat;
+            opacity: 0.05;
+        }
+    </style>
+</head>
+<body>
+<div class="flex min-h-screen w-[1440px] mx-auto">
+    <div class="vinyl-bg fixed inset-0 pointer-events-none"></div>
+    <!-- 左侧导航 -->
+    <div class="w-[280px] bg-secondary fixed h-full flex flex-col z-10">
+        <div class="p-8 flex flex-col items-center">
+            <div class="w-24 h-24 rounded-full overflow-hidden mb-4">
+                <img src="https://ai-public.mastergo.com/ai/img_res/e82571a8ffd4ed7e22a912b95901facd.jpg"
+                     class="w-full h-full object-cover" alt="用户头像">
+            </div>
+            <h2 class="text-white text-xl font-semibold" id="leftNickName"></h2>
+            <p class="text-gray-400 text-sm">Veteran vinyl collector</p>
+        </div>
+        <nav class="flex-1">
+            <a href="#profile"
+               class="nav-item flex items-center px-8 py-4 text-gray-300 hover:text-primary border-l-4 border-transparent">
+                <i class="fas fa-user w-6 h-6 flex items-center justify-center"></i>
+                <span class="ml-4">Personal information</span>
+            </a>
+            <!--            <a href="#banner"-->
+            <!--               class="nav-item flex items-center px-8 py-4 text-gray-300 hover:text-primary border-l-4 border-transparent">-->
+            <!--                <i class="fas fa-images w-6 h-6 flex items-center justify-center"></i>-->
+            <!--                <span class="ml-4">Banner 管理</span>-->
+            <!--            </a>-->
+            <a href="#vinyl"
+               class="nav-item flex items-center px-8 py-4 text-gray-300 hover:text-primary border-l-4 border-transparent">
+                <i class="fas fa-record-vinyl w-6 h-6 flex items-center justify-center"></i>
+                <span class="ml-4">Vinyl record management</span>
+            </a>
+        </nav>
+        <div class="p-8">
+            <button class="w-full flex items-center justify-center px-6 py-3 bg-transparent text-primary border border-primary hover:bg-primary hover:text-white transition-all duration-300 !rounded-button">
+                <i class="fas fa-sign-out-alt mr-2"></i>
+                Log out
+            </button>
+        </div>
+    </div>
+    <!-- 右侧内容区 -->
+    <div class="flex-1 ml-[280px] p-12">
+        <!-- 个人信息 -->
+        <section id="profile" class="bg-secondary/80 rounded-lg p-8 mb-8">
+            <h3 class="text-2xl text-white mb-8 font-semibold">Personal information</h3>
+            <div class="space-y-6">
+                <div class="flex items-center">
+                    <label class="w-24 text-gray-400">username</label>
+                    <input type="text" value=""
+                           class="flex-1 bg-transparent text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                </div>
+                <div class="flex items-center">
+                    <label class="w-24 text-gray-400">nickname</label>
+                    <input type="text" value=""
+                           class="flex-1 bg-transparent text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                </div>
+                <div class="flex items-center">
+                    <label class="w-24 text-gray-400">gender</label>
+                    <div class="flex space-x-4">
+                        <label class="flex items-center text-white">
+                            <input type="radio" name="gender" value="0" checked class="mr-2">
+                            <span>male</span>
+                        </label>
+                        <label class="flex items-center text-white">
+                            <input type="radio" name="gender" value="1" class="mr-2">
+                            <span>female</span>
+                        </label>
+                        <label class="flex items-center text-white">
+                            <input type="radio" name="gender" value="2" class="mr-2">
+                            <span>unknown</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <label class="w-24 text-gray-400">Email</label>
+                    <input type="email" value=""
+                           class="flex-1 bg-transparent text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                </div>
+            </div>
+        </section>
+        <!-- 唱片管理 -->
+        <section id="vinyl" class="bg-secondary/80 rounded-lg p-8 mb-8">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-2xl text-white font-semibold">Vinyl record management</h3>
+                <button onclick="document.getElementById('vinylModal').classList.remove('hidden')"
+                        class="px-6 py-2 bg-primary text-white flex items-center !rounded-button">
+                    <i class="fas fa-plus mr-2"></i>
+                    Add vinyls
+                </button>
+            </div>
+            <!-- 唱片编辑 Modal -->
+            <div id="vinylEditModal"
+                 class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8">
+                <div class="bg-secondary rounded-lg w-full max-w-[600px] p-4 sm:p-6 md:p-8 max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-4 sm:mb-6">
+                        <h3 class="text-lg sm:text-xl text-white font-semibold">Edit vinyl</h3>
+                        <button onclick="document.getElementById('vinylEditModal').classList.add('hidden')"
+                                class="text-gray-400 hover:text-white">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-3 sm:space-y-4">
+                        <input type="hidden" id="userId">
+                        <div>
+                            <label class="block text-gray-400 mb-2">Name</label>
+                            <input type="text" value=""
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Artist</label>
+                            <input type="text" value=""
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Cover URL</label>
+                            <input type="text"
+                                   value=""
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Release time</label>
+                            <input type="date" value=""
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Price</label>
+                            <input type="text" value=""
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Type</label>
+                            <select id="vinylTypeEdit"
+                                    class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                                <option value="专辑">Album</option>
+                                <option value="EP">EP</option>
+                                <option value="单曲">Single</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Description</label>
+                            <textarea
+                                    class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus h-24"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex justify-end mt-6 space-x-4">
+                        <button onclick="document.getElementById('vinylEditModal').classList.add('hidden')"
+                                class="px-6 py-2 border border-gray-600 text-gray-300 hover:text-white !rounded-button">
+                            Cancel
+                        </button>
+                        <button class="px-6 py-2 bg-primary text-white !rounded-button">OK</button>
+                    </div>
+                </div>
+            </div>
+            <!-- 唱片 Modal -->
+            <div id="vinylModal"
+                 class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8">
+                <div class="bg-secondary rounded-lg w-full max-w-[600px] p-4 sm:p-6 md:p-8 max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-4 sm:mb-6">
+                        <h3 class="text-lg sm:text-xl text-white font-semibold" id="vinylModalTitle">Add vinyl</h3>
+                        <button onclick="document.getElementById('vinylModal').classList.add('hidden')"
+                                class="text-gray-400 hover:text-white">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div>
+                            <label class="block text-gray-400 mb-2">Name</label>
+                            <input type="text"
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Artist</label>
+                            <input type="text"
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Cover URL</label>
+                            <input type="text"
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus"
+                                   placeholder="Please enter the cover image link">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Release time</label>
+                            <input type="date"
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Price</label>
+                            <input type="text"
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Type</label>
+                            <select id="vinylTypeAdd"
+                                    class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                                <option value="专辑">Album</option>
+                                <option value="EP">EP</option>
+                                <option value="单曲">Single</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Description</label>
+                            <textarea
+                                    class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus h-24"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex justify-end mt-6 space-x-4">
+                        <button onclick="document.getElementById('vinylModal').classList.add('hidden')"
+                                class="px-6 py-2 border border-gray-600 text-gray-300 hover:text-white !rounded-button">
+                            Cancel
+                        </button>
+                        <button class="px-6 py-2 bg-primary text-white !rounded-button">OK</button>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-3 gap-6">
+
+            </div>
+        </section>
+        <!-- Banner管理 -->
+        <section id="banner" class="bg-secondary/80 rounded-lg p-8">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-2xl text-white font-semibold">Banner Management</h3>
+                <button onclick="document.getElementById('bannerModal').classList.remove('hidden')"
+                        class="px-6 py-2 bg-primary text-white flex items-center !rounded-button">
+                    <i class="fas fa-plus mr-2"></i>
+                    Add Banner
+                </button>
+            </div>
+            <!-- Banner Edit Modal -->
+            <div id="bannerEditModal"
+                 class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8">
+                <div class="bg-secondary rounded-lg w-full max-w-[600px] p-4 sm:p-6 md:p-8 max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-4 sm:mb-6">
+                        <h3 class="text-lg sm:text-xl text-white font-semibold">Edit Banner</h3>
+                        <button onclick="document.getElementById('bannerEditModal').classList.add('hidden')"
+                                class="text-gray-400 hover:text-white">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div>
+                            <label class="block text-gray-400 mb-2">Title</label>
+                            <input type="text" value=""
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Image URL</label>
+                            <input type="text"
+                                   value=""
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Sequence</label>
+                            <input type="text" value=""
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                        </div>
+                    </div>
+                    <div class="flex justify-end mt-6 space-x-4">
+                        <button onclick="document.getElementById('bannerEditModal').classList.add('hidden')"
+                                class="px-6 py-2 border border-gray-600 text-gray-300 hover:text-white !rounded-button">
+                            Cancel
+                        </button>
+                        <button class="px-6 py-2 bg-primary text-white !rounded-button">OK</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Banner Modal -->
+            <div id="bannerModal"
+                 class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8">
+                <div class="bg-secondary rounded-lg w-full max-w-[600px] p-4 sm:p-6 md:p-8 max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-4 sm:mb-6">
+                        <h3 class="text-lg sm:text-xl text-white font-semibold" id="bannerModalTitle">Add Banner</h3>
+                        <button onclick="document.getElementById('bannerModal').classList.add('hidden')"
+                                class="text-gray-400 hover:text-white">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div>
+                            <label class="block text-gray-400 mb-2">Title</label>
+                            <input type="text"
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Image URL</label>
+                            <input type="text"
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus"
+                                   placeholder="Please enter the cover image link">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2">Sequence</label>
+                            <input type="text"
+                                   class="w-full bg-gray-700 text-white border border-gray-600 px-4 py-2 rounded input-focus">
+                        </div>
+                    </div>
+                    <div class="flex justify-end mt-6 space-x-4">
+                        <button onclick="document.getElementById('bannerModal').classList.add('hidden')"
+                                class="px-6 py-2 border border-gray-600 text-gray-300 hover:text-white !rounded-button">
+                            Cancel
+                        </button>
+                        <button class="px-6 py-2 bg-primary text-white !rounded-button">OK</button>
+                    </div>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                    <tr class="text-left text-gray-400 border-b border-gray-700">
+                        <th class="pb-4">Thumbnails</th>
+                        <th class="pb-4">Title</th>
+                        <th class="pb-4">Sequence</th>
+                        <th class="pb-4">Operation</th>
+                    </tr>
+                    </thead>
+                    <tbody class="text-white">
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $.ajax({
+            url: 'http://localhost:8000/user/checkUser',  // 你后端提供的获取用户信息接口
+            type: 'POST',
+            headers: {
+                'Authorization': 'Bearer ' + localStorage.getItem('token') // 发送 token 作为认证头
+            },
+            success: function (response) {
+                // 假设返回格式是 { username: "...", nickname: "...", gender: "男", email: "..." }
+                $('input[type="text"]').eq(0).val(response.data.userName);  // 用户名
+                $('input[type="text"]').eq(1).val(response.data.nickName);  // 昵称
+                $('#leftNickName').text(response.data.nickName);  // 昵称
+                $('input[name="gender"][value="' + response.data.gender + '"]').prop('checked', true); // 性别
+                $('input[type="email"]').val(response.data.email); // 邮箱
+                // 判断管理员，隐藏"新增唱片"按钮
+                if (response.data.isAdmin === 1) {
+                    $('#vinyl button:contains("新增唱片")').hide();
+                    // 添加"Banner 管理"导航项
+                    const bannerNav = `
+                    <a href="#banner"
+                       class="nav-item flex items-center px-8 py-4 text-gray-300 hover:text-primary border-l-4 border-transparent">
+                        <i class="fas fa-images w-6 h-6 flex items-center justify-center"></i>
+                        <span class="ml-4">Banner Management</span>
+                    </a>`;
+                    $('nav').append(bannerNav); // 插入到左侧导航栏底部
+                }
+                if (response.data.isAdmin === 0) {
+                    $('#banner').remove(); // 移除整个 Banner 管理模块
+                }
+            },
+            error: function () {
+                alert('Failed to obtain user information');
+            }
+        });
+    });
+
+    // 获取并渲染唱片列表
+    function loadVinylList() {
+        $.ajax({
+            type: 'POST',
+            url: 'http://localhost:8000/vinyl/getListByUserId',
+            headers: {
+                'Authorization': 'Bearer ' + localStorage.getItem('token') // 发送 token 作为认证头
+            },
+            success: function (response) {
+                const vinylList = response.data; // 假设返回 { data: [ {...}, {...} ] }
+                const container = $('.grid.grid-cols-3');
+                container.empty(); // 清空原内容
+
+                vinylList.forEach(item => {
+                    let issuingDate = dayjs(item.issuingDate).format('YYYY-MM-DD');
+                    const html = `
+                    <div class="card-hover bg-gray-800 rounded-lg overflow-hidden" data-id="${item.id}">
+                        <img src="${item.img}" class="w-full h-48 object-cover" alt="唱片">
+                        <div class="p-4">
+                            <h4 class="text-white font-semibold mb-2">${item.title}</h4>
+                            <p class="text-gray-400 text-sm mb-4">Release time：${issuingDate}</p>
+                            <div class="flex justify-end">
+                                <button class="btn-edit text-primary hover:text-primary/80 mr-4"><i class="fas fa-edit"></i></button>
+                                <button class="btn-delete text-red-500 hover:text-red-400"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>`;
+                    container.append(html);
+                });
+            },
+            error: function () {
+                alert('Failed to get record list');
+            }
+        });
+    }
+
+    // 加载数据
+    $(document).ready(function () {
+        loadVinylList();
+    });
+
+    // 点击编辑按钮获取详情并填充模态框
+    $(document).on('click', '.btn-edit', function () {
+        const id = $(this).closest('[data-id]').data('id');
+        $.ajax({
+            url: `http://localhost:8000/vinyl/getById`,  // 假设后端用这个路径返回专辑详情
+            type: 'POST',
+            headers: {
+                'Authorization': 'Bearer ' + localStorage.getItem('token') // 发送 token 作为认证头
+            },
+            data: {
+                id: id,
+            },
+            success: function (response) {
+                const vinyl = response.data;
+                $('#vinylEditModal input[type="text"]').eq(0).val(vinyl.title);
+                $('#vinylEditModal input[type="text"]').eq(1).val(vinyl.artist);
+                $('#vinylEditModal input[type="text"]').eq(2).val(vinyl.img);
+                $('#vinylEditModal input[type="text"]').eq(3).val(vinyl.price);
+                $('#vinylEditModal input[type="date"]').val(dayjs(vinyl.issuingDate).format('YYYY-MM-DD'));
+                $('#vinylEditModal textarea').val(vinyl.intro);
+                $('#userId').val(vinyl.userId);
+                $('#vinylEditModal').data('id', vinyl.id).removeClass('hidden');
+            },
+            error: function () {
+                alert('Failed to get record information');
+            }
+        });
+    });
+
+    // 修改后点击"确定"提交更新
+    $('#vinylEditModal button:contains("OK")').on('click', function () {
+        const id = $('#vinylEditModal').data('id');
+        const updated = {
+            id: id,
+            title: $('#vinylEditModal input[type="text"]').eq(0).val(),
+            artist: $('#vinylEditModal input[type="text"]').eq(1).val(),
+            img: $('#vinylEditModal input[type="text"]').eq(2).val(),
+            price: $('#vinylEditModal input[type="text"]').eq(3).val(),
+            issuingDate: $('#vinylEditModal input[type="date"]').val(),
+            intro: $('#vinylEditModal textarea').val(),
+            type: $('#vinylTypeEdit').val(), // 新增
+            userId: $('#userId').val(),
+        };
+        $.ajax({
+            url: 'http://localhost:8000/vinyl/editItem',
+            type: 'POST',
+            headers: {
+                'Authorization': 'Bearer ' + localStorage.getItem('token'),
+            },
+            data: updated,
+            success: function () {
+                $('#vinylEditModal').addClass('hidden');
+                loadVinylList();
+            },
+            error: function () {
+                alert('Save failed');
+            }
+        });
+    });
+
+    // 删除唱片
+    $(document).on('click', '.btn-delete', function () {
+        const id = $(this).closest('[data-id]').data('id');
+        if (confirm('Sure you want to delete this record?')) {
+            $.ajax({
+                type: 'POST',
+                url: 'http://localhost:8000/vinyl/deleteById',
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                },
+                data: {id: id}, // 发送要删除的 ID
+                success: function () {
+                    loadVinylList();
+                },
+                error: function () {
+                    alert('Save failed');
+                }
+            });
+        }
+    });
+
+    // 新增唱片点击"确定"提交保存
+    $('#vinylModal button:contains("OK")').on('click', function () {
+        const newVinyl = {
+            title: $('#vinylModal input[type="text"]').eq(0).val(),
+            artist: $('#vinylModal input[type="text"]').eq(1).val(),
+            img: $('#vinylModal input[type="text"]').eq(2).val(),
+            price: $('#vinylModal input[type="text"]').eq(3).val(),
+            issuingDate: $('#vinylModal input[type="date"]').val(),
+            intro: $('#vinylModal textarea').val(),
+            type: $('#vinylTypeAdd').val(),
+        };
+
+        $.ajax({
+            url: 'http://localhost:8000/vinyl/addItem',
+            type: 'POST',
+            headers: {
+                'Authorization': 'Bearer ' + localStorage.getItem('token'),
+            },
+            data: newVinyl,
+            success: function () {
+                $('#vinylModal').addClass('hidden');
+                // 清空表单内容
+                $('#vinylModal input').val('');
+                $('#vinylModal textarea').val('');
+                loadVinylList(); // 重新加载列表
+            },
+            error: function () {
+                alert('Failed to add vinyl');
+            }
+        });
+    });
+
+    $('button:contains("Log out")').on('click', function () {
+        if (confirm('Sure you want to log out?')) {
+            localStorage.removeItem('token');
+            window.location.href = 'index.html';
+        }
+    });
+
+    $('#bannerModal button:contains("OK")').on('click', function () {
+        const newBanner = {
+            title: $('#bannerModal input[type="text"]').eq(0).val(),
+            img: $('#bannerModal input[type="text"]').eq(1).val(),
+            sort: $('#bannerModal input[type="text"]').eq(2).val()
+        };
+
+        $.ajax({
+            url: 'http://localhost:8000/ad/addItem', // 修改为你后端新增 Banner 的接口地址
+            type: 'POST',
+            headers: {
+                'Authorization': 'Bearer ' + localStorage.getItem('token')
+            },
+            data: newBanner,
+            success: function () {
+                $('#bannerModal').addClass('hidden');
+                // 清空表单内容
+                $('#bannerModal input').val('');
+                // 可以添加一个方法来刷新 Banner 列表（如果你有）
+                alert('Successfully add Banner!');
+                loadBannerList();
+            },
+            error: function () {
+                alert('Failed to add Banner!');
+            }
+        });
+    });
+
+    loadBannerList();
+
+    function loadBannerList() {
+        $.ajax({
+            url: 'http://localhost:8000/ad/getListByAdmin', // 修改为你后端获取 Banner 列表的接口
+            type: 'POST',
+            headers: {
+                'Authorization': 'Bearer ' + localStorage.getItem('token')
+            },
+            success: function (response) {
+                const bannerList = response.data;
+                const tbody = $('#banner tbody'); // 直接查找 Banner 表格的 tbody
+                tbody.empty(); // 清空原有内容
+
+                bannerList.forEach(item => {
+                    const html = `
+                    <tr class="border-b border-gray-700" data-id="${item.id}">
+                        <td class="py-4">
+                            <img src="${item.img}" class="w-32 h-16 object-cover rounded" alt="Banner">
+                        </td>
+                        <td class="py-4">${item.title}</td>
+                        <td class="py-4">
+                            <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded-full text-sm">${item.sort}</span>
+                        </td>
+                        <td class="py-4">
+                            <button class="btn-banner-edit text-primary hover:text-primary/80 mr-4"><i class="fas fa-edit"></i></button>
+                            <button class="btn-banner-delete text-red-500 hover:text-red-400"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>`;
+                    tbody.append(html);
+                });
+            },
+            error: function () {
+                alert('Failed to get Banner list!');
+            }
+        });
+    }
+
+    // 点击"编辑"Banner
+    $(document).on('click', '.btn-banner-edit', function () {
+        const id = $(this).closest('tr').data('id');
+        // 发请求获取详情
+        $.ajax({
+            url: 'http://localhost:8000/ad/getById', // 改成你的后端 Banner 查询接口
+            type: 'POST',
+            headers: {
+                'Authorization': 'Bearer ' + localStorage.getItem('token')
+            },
+            data: {id: id},
+            success: function (response) {
+                const data = response.data;
+                $('#bannerEditModal input[type="text"]').eq(0).val(data.title);
+                $('#bannerEditModal input[type="text"]').eq(1).val(data.img);
+                $('#bannerEditModal input[type="text"]').eq(2).val(data.sort);
+                $('#bannerEditModal').data('id', data.id).removeClass('hidden');
+            },
+            error: function () {
+                alert('Failed to get Banner information!');
+            }
+        });
+    });
+
+    $('#bannerEditModal button:contains("OK")').on('click', function () {
+        const updated = {
+            id: $('#bannerEditModal').data('id'),
+            title: $('#bannerEditModal input[type="text"]').eq(0).val(),
+            img: $('#bannerEditModal input[type="text"]').eq(1).val(),
+            sort: $('#bannerEditModal input[type="text"]').eq(2).val()
+        };
+
+        $.ajax({
+            url: 'http://localhost:8000/ad/editItem', // 改为你后端的 Banner 修改接口
+            type: 'POST',
+            headers: {
+                'Authorization': 'Bearer ' + localStorage.getItem('token')
+            },
+            data: updated,
+            success: function () {
+                $('#bannerEditModal').addClass('hidden');
+                loadBannerList(); // 刷新列表
+            },
+            error: function () {
+                alert('Failed to edit!');
+            }
+        });
+    });
+
+    // 点击"删除"Banner
+    $(document).on('click', '.btn-banner-delete', function () {
+        const id = $(this).closest('tr').data('id');
+        if (confirm('Sure you want to delete this Banner?')) {
+            $.ajax({
+                url: 'http://localhost:8000/ad/deleteById', // 后端 Banner 删除接口
+                type: 'POST',
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                },
+                data: {id: id},
+                success: function () {
+                    alert('Successfully deleted');
+                    loadBannerList(); // 重新加载 Banner 列表
+                },
+                error: function () {
+                    alert('Failed to delete');
+                }
+            });
+        }
+    });
+
+
+</script>
+
+</body>
+</html>

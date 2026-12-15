@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register-Vinyl music</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4AF37',
+                        secondary: '#1E1E1E'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '2px',
+                        DEFAULT: '4px',
+                        'md': '8px',
+                        'lg': '12px',
+                        'xl': '16px',
+                        '2xl': '20px',
+                        '3xl': '24px',
+                        'full': '9999px',
+                        'button': '4px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-image: url('https://ai-public.mastergo.com/ai/img_res/e9d7327296930ce690b7c7a76c1a56b3.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-container {
+            backdrop-filter: blur(8px);
+            background-color: rgba(30, 30, 30, 0.85);
+        }
+
+        .input-style {
+            background-color: rgba(30, 30, 30, 0.7);
+            border: 1px solid #D4AF37;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .input-style:focus {
+            border-color: #fff;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .vinyl-button {
+            background: radial-gradient(circle at center, #1E1E1E 30%, #D4AF37 31%, #1E1E1E 32%, #D4AF37 100%);
+            transition: all 0.3s ease;
+        }
+
+        .vinyl-button:hover {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center py-8 px-4">
+<div class="form-container w-full max-w-md p-6 rounded-lg border border-primary">
+    <div class="text-center mb-6">
+        <img src="./img/logo.png" alt="logo" class="mx-auto h-12">
+        <p class="text-gray-300">Start your music journey</p>
+    </div>
+    <form id="registerForm" class="space-y-4">
+        <div>
+            <label class="block text-gray-300 text-sm font-medium mb-2">Username</label>
+            <div class="relative">
+                <i class="fas fa-user absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input type="text" class="input-style w-full pl-10 pr-3 py-2 rounded-button text-sm"
+                       placeholder="Please enter your username" required>
+            </div>
+        </div>
+        <div>
+            <label class="block text-gray-300 text-sm font-medium mb-2">Password</label>
+            <div class="relative">
+                <i class="fas fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input type="password" class="input-style w-full pl-10 pr-3 py-2 rounded-button text-sm"
+                       placeholder="Please enter your password" required>
+            </div>
+        </div>
+        <div>
+            <label class="block text-gray-300 text-sm font-medium mb-2">Confirm password</label>
+            <div class="relative">
+                <i class="fas fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input type="password" class="input-style w-full pl-10 pr-3 py-2 rounded-button text-sm"
+                       placeholder="Please enter your password again" required>
+            </div>
+        </div>
+        <div>
+            <label class="block text-gray-300 text-sm font-medium mb-2">Nickname</label>
+            <div class="relative">
+                <i class="fas fa-signature absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input type="text" class="input-style w-full pl-10 pr-3 py-2 rounded-button text-sm"
+                       placeholder="Please enter your nickname" required>
+            </div>
+        </div>
+        <div>
+            <label class="block text-gray-300 text-sm font-medium mb-2">gender</label>
+            <div class="flex space-x-4">
+                <label class="flex items-center">
+                    <input type="radio" name="gender" value="1" class="form-radio h-4 w-4 text-primary">
+                    <span class="ml-2 text-gray-300">Male</span>
+                </label>
+                <label class="flex items-center">
+                    <input type="radio" name="gender" value="2" class="form-radio h-4 w-4 text-primary">
+                    <span class="ml-2 text-gray-300">Female</span>
+                </label>
+                <label class="flex items-center">
+                    <input type="radio" name="gender" value="0" class="form-radio h-4 w-4 text-primary">
+                    <span class="ml-2 text-gray-300">Unkown</span>
+                </label>
+            </div>
+        </div>
+        <div>
+            <label class="block text-gray-300 text-sm font-medium mb-2">E-mail</label>
+            <div class="relative">
+                <i class="fas fa-envelope absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input type="email" class="input-style w-full pl-10 pr-3 py-2 rounded-button text-sm"
+                       placeholder="Please enter your e-mail" required>
+            </div>
+        </div>
+        <div class="pt-4">
+            <button type="submit"
+                    class="vinyl-button w-full h-12 rounded-full flex items-center justify-center text-white font-medium whitespace-nowrap">
+                Sign up your account
+            </button>
+        </div>
+        <div class="text-center mt-4">
+            <p class="text-gray-400 text-sm">
+                Already have an account?
+                <a href="login.html" class="text-primary hover:text-white transition-colors">立即登录</a>
+            </p>
+        </div>
+    </form>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        // 提交注册表单
+        $('#registerForm').on('submit', function (e) {
+            e.preventDefault();
+
+            const username = $('input[placeholder="Please enter your username"]').val().trim();
+            const password = $('input[placeholder="Please enter your password"]').val().trim();
+            const confirmPwd = $('input[placeholder="Please enter your password again"]').val().trim();
+            const nickname = $('input[placeholder="Please enter your nickname"]').val().trim();
+            const gender = $('input[name="gender"]:checked').val();
+            const email = $('input[placeholder="Please enter your e-mail"]').val().trim();
+
+            if (!username || !password || !confirmPwd || !nickname || !gender || !email) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            if (password !== confirmPwd) {
+                alert('The two password entries are inconsistent');
+                return;
+            }
+
+            $.ajax({
+                type: 'POST',
+                url: 'http://localhost:8000/user/register',
+                data: {
+                    userName: username,
+                    password: password,
+                    nickName: nickname,
+                    gender: gender,
+                    email: email
+                },
+                success: function (res) {
+                    if (res.code === 200) {
+                        window.location.href = 'login.html';
+                    } else {
+                        alert(res.msg || 'Unsuccessfully sign up');
+                    }
+                },
+                error: function () {
+                    alert('Request failed, please try again later');
+                }
+            });
+        });
+
+        // 监听回车键
+        $(document).on('keydown', function (e) {
+            if (e.key === 'Enter' || e.keyCode === 13) {
+                $('#registerForm').submit();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

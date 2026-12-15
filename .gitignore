@@ -1,0 +1,29 @@
+# IDE configuration
+.idea/
+.vscode/
+*.iml
+
+# Build output
+target/
+node_modules/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+application-local.yml
+
+# Private database backups
+*_backup.sql
+*.dump
+
+# Temporary frontend prototypes
+/frontend/temp/
+/frontend/test.html

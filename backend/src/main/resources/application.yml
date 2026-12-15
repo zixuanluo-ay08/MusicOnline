@@ -1,0 +1,15 @@
+server:
+  port: 8000
+
+spring:
+  application:
+    name: music-online
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/music_online}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

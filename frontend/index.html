@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinyl record store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.6.0/css/glide.core.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.6.0/css/glide.theme.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4AF37',
+                        secondary: '#1A1A1A'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '2px',
+                        DEFAULT: '4px',
+                        'md': '8px',
+                        'lg': '12px',
+                        'xl': '16px',
+                        '2xl': '20px',
+                        '3xl': '24px',
+                        'full': '9999px',
+                        'button': '4px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            min-height: 100vh;
+            background-color: #1A1A1A;
+        }
+
+        @media (min-width: 1440px) {
+            .container {
+                max-width: 1440px;
+            }
+        }
+
+        .record-spin {
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .album-hover:hover .record-overlay {
+            opacity: 1;
+        }
+
+        .search-input:focus {
+            outline: none;
+        }
+
+        .album-card {
+            transition: all 0.3s ease;
+        }
+
+        .album-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="text-white">
+<nav class="fixed top-0 w-full bg-secondary bg-opacity-95 z-50 backdrop-blur-sm">
+    <div class="container mx-auto px-6 h-[60px] flex items-center justify-between">
+        <div class="flex items-center">
+            <img src="./img/logo.png" alt="Vinyl Store Logo" class="h-10 mr-8">
+        </div>
+        <div class="flex-1 max-w-xl mx-8">
+            <div class="relative">
+                <input type="text" id="searchInput" placeholder="Search vinyl..."
+                       class="w-full bg-white bg-opacity-10 px-4 py-2 pl-10 text-sm text-white placeholder-gray-400 border-none !rounded-button">
+                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2 md:space-x-4">
+            <button id="loginBtn"
+                    class="px-3 md:px-6 py-2 border border-primary text-primary hover:bg-primary hover:text-white transition-colors !rounded-button whitespace-nowrap text-sm md:text-base">
+                Login
+            </button>
+            <button id="registerBtn"
+                    class="px-3 md:px-6 py-2 bg-primary text-white hover:bg-opacity-90 transition-colors !rounded-button whitespace-nowrap text-sm md:text-base">
+                Sign up
+            </button>
+            <!-- 昵称展示（默认隐藏）-->
+            <div id="userInfo" class="hidden relative group cursor-pointer">
+                <span id="nickname" class="text-primary text-sm md:text-base font-bold hover:underline">Nickname</span>
+            </div>
+        </div>
+    </div>
+</nav>
+<div class="mt-[60px]">
+    <div class="glide">
+        <div class="glide__track" data-glide-el="track">
+            <ul class="glide__slides" id="bannerList">
+
+            </ul>
+        </div>
+        <div class="glide__bullets" data-glide-el="controls[nav]">
+        </div>
+    </div>
+</div>
+<main class="container mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-16">
+    <h2 class="text-2xl md:text-3xl font-bold mb-6 md:mb-12">Premium Vinyl</h2>
+    <div id="albumList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
+
+    </div>
+</main>
+<div id="albumDetails" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden p-4 sm:p-6 md:p-8">
+    <div class="bg-secondary p-4 sm:p-6 md:p-8 rounded-lg w-full max-w-2xl mx-auto max-h-[90vh] overflow-y-auto relative">
+        <button onclick="closeDetails()" class="absolute top-2 right-2 sm:top-4 sm:right-4 text-gray-400 hover:text-white">
+            <i class="fas fa-times text-lg sm:text-xl"></i>
+        </button>
+        <div class="flex flex-col md:flex-row gap-4 sm:gap-6 md:gap-8">
+            <img id="detailImage" class="w-full md:w-1/2 rounded-lg object-cover aspect-square" src="" alt="专辑封面">
+            <div class="flex-1">
+                <h2 id="detailName" class="text-xl sm:text-2xl font-bold text-white mb-2"></h2>
+                <p id="detailArtist" class="text-gray-400 mb-3 sm:mb-4"></p>
+                <p id="detailPrice" class="text-primary text-lg sm:text-xl font-bold mb-3 sm:mb-4"></p>
+                <div class="space-y-2 mb-3 sm:mb-4">
+                    <p class="text-gray-400">Type: <span id="detailType" class="text-white ml-1"></span></p>
+                    <p class="text-gray-400">Release time: <span id="detailDate" class="text-white ml-1"></span></p>
+                </div>
+                <p class="text-gray-400 mb-2 sm:mb-3">Introduction:</p>
+                <p id="detailDescription" class="text-white leading-relaxed text-sm sm:text-base"></p>
+                <button class="mt-4 sm:mt-6 px-4 sm:px-6 py-2 bg-primary text-white hover:bg-opacity-90 transition-colors !rounded-button whitespace-nowrap">
+                    <i class="fas fa-shopping-cart mr-2"></i>Buy it!
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.6.0/glide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+<script>
+    $(document).on('click', '.detail-button', function () {
+        const albumId = $(this).data('id');
+        $.ajax({
+            url: `http://localhost:8000/vinyl/getById`,  // 假设后端用这个路径返回专辑详情
+            type: 'POST',
+            headers: {
+                'Authorization': 'Bearer ' // 发送 token 作为认证头
+            },
+            data: {
+                id: albumId,
+            },
+            success: function (response) {
+                console.log(response)
+                $('#detailImage').attr('src', response.data.img);
+                $('#detailName').text(response.data.title);
+                $('#detailArtist').text(response.data.artist);
+                $('#detailPrice').text(`$${response.data.price}`);
+                $('#detailType').text(response.data.type);
+                $('#detailDate').text(dayjs(response.data.issuingDate).format('YYYY-MM-DD'));
+                $('#detailDescription').text(response.data.intro);
+
+                $('#albumDetails').removeClass('hidden');
+                document.body.style.overflow = 'hidden';
+            },
+            error: function () {
+                alert('Failed to load album details');
+            }
+        });
+    });
+
+    function closeDetails() {
+        const details = document.getElementById('albumDetails');
+        details.classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+
+    function loadAlbums(keyword = '') {
+        $.ajax({
+            url: 'http://localhost:8000/vinyl/list', // 你后端的接口地址
+            type: 'GET',
+            data: {condition: keyword}, // 传递搜索关键词参数
+            success: function (response) {
+                const $albumList = $('#albumList');
+                $albumList.empty(); // 清空原有内容
+
+                if (response.data.length === 0) {
+                    $albumList.append('<p class="text-gray-400 col-span-full text-center">未找到相关唱片</p>');
+                    return;
+                }
+
+                response.data.forEach(album => {
+                    const albumHtml = `
+                    <div class="album-card bg-white bg-opacity-5 p-4 rounded-lg">
+                        <div class="relative album-hover group">
+                            <img src="${album.img}" class="w-full aspect-square object-cover rounded-lg" alt="专辑封面">
+                            <div class="record-overlay opacity-0 absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center transition-opacity rounded-lg">
+                                <button class="px-6 py-2 bg-primary text-white hover:bg-opacity-90 transition-colors !rounded-button whitespace-nowrap detail-button" data-id="${album.id}">
+                                    View details
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <h3 class="font-bold">${album.title}</h3>
+                            <p class="text-gray-400 text-sm mt-1">${album.artist}</p>
+                            <div class="flex items-center justify-between mt-4">
+                                <span class="text-primary font-bold">￥${album.price}</span>
+                                <button class="px-4 py-2 bg-primary text-white hover:bg-opacity-90 transition-colors !rounded-button whitespace-nowrap">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Buy it!
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+                    $albumList.append(albumHtml);
+                });
+            },
+            error: function () {
+                $('#albumList').html('<p class="text-red-500 col-span-full text-center">Loading failed, please try again later.</p>');
+            }
+        });
+    }
+
+    // 页面加载时获取全部唱片
+    $(document).ready(function () {
+        loadBanner();
+        loadAlbums();
+
+        // 监听搜索框按下回车事件
+        $('#searchInput').on('keypress', function (e) {
+            if (e.which === 13) {
+                const keyword = $(this).val();
+                loadAlbums(keyword);
+            }
+        });
+
+        // 判断用户登录状态
+        $.ajax({
+            url: 'http://localhost:8000/user/checkUser',  // 你后端提供的获取用户信息接口
+            type: 'POST',
+            headers: {
+                'Authorization': 'Bearer ' + localStorage.getItem('token') // 发送 token 作为认证头
+            },
+            success: function (response) {
+                if (response.code === 200) {
+                    // 显示昵称
+                    $('#nickname').text(response.data.nickName);
+                    $('#userInfo').removeClass('hidden');
+                    $('#loginBtn, #registerBtn').addClass('hidden');
+
+                    // 点击昵称跳转个人中心
+                    $('#userInfo').on('click', function () {
+                        window.location.href = 'home.html';
+                    });
+                } else {
+                    // 未登录，保留登录注册按钮
+                    $('#loginBtn, #registerBtn').removeClass('hidden');
+                    $('#userInfo').addClass('hidden');
+                }
+            },
+            error: function () {
+                console.error("Unable to get user information");
+            }
+        });
+    });
+
+    // 登录按钮点击跳转
+    $('#loginBtn').on('click', function () {
+        window.location.href = 'login.html'; // 替换为你的登录页路径
+    });
+
+    // 注册按钮点击跳转
+    $('#registerBtn').on('click', function () {
+        window.location.href = 'register.html'; // 替换为你的注册页路径
+    });
+
+    function loadBanner() {
+        $.ajax({
+            url: 'http://localhost:8000/ad/list', // 请替换成你的后端接口地址
+            type: 'GET',
+            success: function (response) {
+                const $bannerList = $('#bannerList'); // <ul id="bannerList" class="glide__slides"></ul>
+                const $glideBullets = $('.glide__bullets'); // <div class="glide__bullets" data-glide-el="controls[nav]"></div>
+
+                $bannerList.empty();
+                $glideBullets.empty();
+
+                const bannerArray = response.data || [];
+                if (bannerArray.length === 0) {
+                    $bannerList.append(`
+                    <li class="glide__slide h-[500px] flex items-center justify-center text-white text-xl">
+                        No Banner
+                    </li>
+                `);
+                    return;
+                }
+
+                // 遍历添加幻灯片和 bullets
+                bannerArray.forEach((banner, index) => {
+                    const slideHTML = `
+                <li class="glide__slide h-[500px] relative">
+                    <img src="${banner.img}" class="w-full h-full object-cover" alt="Banner">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                        <div class="text-center px-4">
+                            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-2 md:mb-4">${banner.title}</h2>
+                            <p class="text-lg md:text-xl mb-4 md:mb-8">Discover unique music collections</p>
+                            <button class="px-8 py-3 bg-primary text-white text-lg hover:bg-opacity-90 transition-colors !rounded-button whitespace-nowrap">
+                                Explore now
+                            </button>
+                        </div>
+                    </div>
+                </li>`;
+                    $bannerList.append(slideHTML);
+
+                    const bulletHTML = `<button class="glide__bullet" data-glide-dir="=${index}"></button>`;
+                    $glideBullets.append(bulletHTML);
+                });
+
+                // 重新初始化 Glide 实例
+                if (window.glideInstance) {
+                    window.glideInstance.destroy();
+                }
+                window.glideInstance = new Glide('.glide', {
+                    type: 'carousel',
+                    autoplay: 5000,
+                    hoverpause: true,
+                    gap: 0,
+                    animationDuration: 1000
+                });
+                window.glideInstance.mount();
+            },
+            error: function () {
+                $('#bannerList').html(`
+                <li class="glide__slide h-[500px] flex items-center justify-center text-white text-xl">
+                    Failed to load Banner
+                </li>
+            `);
+            }
+        });
+    }
+
+
+</script>
+</body>
+</html>
